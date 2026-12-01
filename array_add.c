@@ -2,14 +2,10 @@
 
 int main(void)
 {
-    int numbers[5] = {10, 20, 30};
-    int count = 3;
-    int newElement = 40;
+    int numbers[] = {10, 20, 30};
+    int count = sizeof(numbers) / sizeof(numbers[0]);
 
-    numbers[count] = newElement;
-    count++;
-
-    printf("Array after adding %d: ", newElement);
+    printf("Array: ");
     for (int i = 0; i < count; i++)
     {
         printf("%d ", numbers[i]);
