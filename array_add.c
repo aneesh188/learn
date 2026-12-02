@@ -2,10 +2,10 @@
 
 #define MAX_SIZE 100
 
-int readInteger(const char *prompt, int *value)
+int readInteger(const char *prompt, int *inputValue)
 {
     printf("%s", prompt);
-    if (scanf("%d", value) != 1)
+    if (scanf("%d", inputValue) != 1)
     {
         fprintf(stderr, "Please enter a valid integer.\n");
         return 0;
@@ -14,27 +14,27 @@ int readInteger(const char *prompt, int *value)
     return 1;
 }
 
-void displayArray(const int numbers[], int count)
+void displayArray(const int arrayValues[], int elementCount)
 {
-    if (count == 0)
+    if (elementCount == 0)
     {
         printf("The array is empty.\n");
         return;
     }
 
     printf("Array: ");
-    for (int i = 0; i < count; i++)
+    for (int index = 0; index < elementCount; index++)
     {
-        printf("%d ", numbers[i]);
+        printf("%d ", arrayValues[index]);
     }
     printf("\n");
 }
 
 int main(void)
 {
-    int numbers[MAX_SIZE] = {10, 20, 30};
-    int count = 3;
-    int choice;
+    int arrayValues[MAX_SIZE] = {10, 20, 30};
+    int elementCount = 3;
+    int menuChoice;
 
     while (1)
     {
@@ -46,117 +46,117 @@ int main(void)
         printf("5. Update\n");
         printf("6. Exit\n");
 
-        if (!readInteger("Choose an operation: ", &choice))
+        if (!readInteger("Choose an operation: ", &menuChoice))
         {
             return 1;
         }
 
-        if (choice == 1)
+        if (menuChoice == 1)
         {
-            displayArray(numbers, count);
+            displayArray(arrayValues, elementCount);
         }
-        else if (choice == 2)
+        else if (menuChoice == 2)
         {
-            int position;
-            int value;
+            int arrayPosition;
+            int elementValue;
 
-            if (count == MAX_SIZE)
+            if (elementCount == MAX_SIZE)
             {
                 printf("The array is full.\n");
                 continue;
             }
-            if (!readInteger("Enter the position to insert (1-based): ", &position) ||
-                !readInteger("Enter the value: ", &value))
+            if (!readInteger("Enter the position to insert (1-based): ", &arrayPosition) ||
+                !readInteger("Enter the value: ", &elementValue))
             {
                 return 1;
             }
-            if (position < 1 || position > count + 1)
+            if (arrayPosition < 1 || arrayPosition > elementCount + 1)
             {
-                printf("Position must be between 1 and %d.\n", count + 1);
+                printf("Position must be between 1 and %d.\n", elementCount + 1);
                 continue;
             }
 
-            for (int i = count; i >= position; i--)
+            for (int index = elementCount; index >= arrayPosition; index--)
             {
-                numbers[i] = numbers[i - 1];
+                arrayValues[index] = arrayValues[index - 1];
             }
-            numbers[position - 1] = value;
-            count++;
-            printf("Inserted %d at position %d.\n", value, position);
+            arrayValues[arrayPosition - 1] = elementValue;
+            elementCount++;
+            printf("Inserted %d at position %d.\n", elementValue, arrayPosition);
         }
-        else if (choice == 3)
+        else if (menuChoice == 3)
         {
-            int position;
+            int arrayPosition;
 
-            if (count == 0)
+            if (elementCount == 0)
             {
                 printf("The array is empty.\n");
                 continue;
             }
-            if (!readInteger("Enter the position to delete (1-based): ", &position))
+            if (!readInteger("Enter the position to delete (1-based): ", &arrayPosition))
             {
                 return 1;
             }
-            if (position < 1 || position > count)
+            if (arrayPosition < 1 || arrayPosition > elementCount)
             {
-                printf("Position must be between 1 and %d.\n", count);
+                printf("Position must be between 1 and %d.\n", elementCount);
                 continue;
             }
 
-            for (int i = position - 1; i < count - 1; i++)
+            for (int index = arrayPosition - 1; index < elementCount - 1; index++)
             {
-                numbers[i] = numbers[i + 1];
+                arrayValues[index] = arrayValues[index + 1];
             }
-            count--;
-            printf("Deleted the value at position %d.\n", position);
+            elementCount--;
+            printf("Deleted the value at position %d.\n", arrayPosition);
         }
-        else if (choice == 4)
+        else if (menuChoice == 4)
         {
-            int value;
-            int found = 0;
+            int searchValue;
+            int valueFound = 0;
 
-            if (!readInteger("Enter the value to search for: ", &value))
+            if (!readInteger("Enter the value to search for: ", &searchValue))
             {
                 return 1;
             }
-            for (int i = 0; i < count; i++)
+            for (int index = 0; index < elementCount; index++)
             {
-                if (numbers[i] == value)
+                if (arrayValues[index] == searchValue)
                 {
-                    printf("%d found at position %d.\n", value, i + 1);
-                    found = 1;
+                    printf("%d found at position %d.\n", searchValue, index + 1);
+                    valueFound = 1;
                 }
             }
-            if (!found)
+            if (!valueFound)
             {
-                printf("%d was not found in the array.\n", value);
+                printf("%d was not found in the array.\n", searchValue);
             }
         }
-        else if (choice == 5)
+        else if (menuChoice == 5)
         {
-            int position;
-            int value;
+            int arrayPosition;
+            int replacementValue;
 
-            if (count == 0)
+            if (elementCount == 0)
             {
                 printf("The array is empty.\n");
                 continue;
             }
-            if (!readInteger("Enter the position to update (1-based): ", &position) ||
-                !readInteger("Enter the new value: ", &value))
+            if (!readInteger("Enter the position to update (1-based): ", &arrayPosition) ||
+                !readInteger("Enter the new value: ", &replacementValue))
             {
                 return 1;
             }
-            if (position < 1 || position > count)
+            if (arrayPosition < 1 || arrayPosition > elementCount)
             {
-                printf("Position must be between 1 and %d.\n", count);
+                printf("Position must be between 1 and %d.\n", elementCount);
                 continue;
             }
 
-            numbers[position - 1] = value;
-            printf("Updated position %d to %d.\n", position, value);
+            arrayValues[arrayPosition - 1] = replacementValue;
+            printf("Updated position %d to %d.\n", arrayPosition, replacementValue);
         }
-        else if (choice == 6)
+        else if (menuChoice == 6)
         {
             break;
         }
