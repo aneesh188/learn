@@ -40,7 +40,7 @@ int main(void)
     {
         printf("\nArray operations\n");
         printf("1. Display\n");
-        printf("2. Insert\n");
+        printf("2. Add element\n");
         printf("3. Delete\n");
         printf("4. Search\n");
         printf("5. Update\n");
@@ -57,7 +57,6 @@ int main(void)
         }
         else if (menuChoice == 2)
         {
-            int arrayPosition;
             int elementValue;
 
             if (elementCount == MAX_SIZE)
@@ -65,24 +64,14 @@ int main(void)
                 printf("The array is full.\n");
                 continue;
             }
-            if (!readInteger("Enter the position to insert (1-based): ", &arrayPosition) ||
-                !readInteger("Enter the value: ", &elementValue))
+            if (!readInteger("Enter the value to add: ", &elementValue))
             {
                 return 1;
             }
-            if (arrayPosition < 1 || arrayPosition > elementCount + 1)
-            {
-                printf("Position must be between 1 and %d.\n", elementCount + 1);
-                continue;
-            }
 
-            for (int index = elementCount; index >= arrayPosition; index--)
-            {
-                arrayValues[index] = arrayValues[index - 1];
-            }
-            arrayValues[arrayPosition - 1] = elementValue;
+            arrayValues[elementCount] = elementValue;
             elementCount++;
-            printf("Inserted %d at position %d.\n", elementValue, arrayPosition);
+            printf("Added %d to the array.\n", elementValue);
         }
         else if (menuChoice == 3)
         {
