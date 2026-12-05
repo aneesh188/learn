@@ -44,7 +44,8 @@ int main(void)
         printf("3. Delete\n");
         printf("4. Search\n");
         printf("5. Update\n");
-        printf("6. Exit\n");
+        printf("6. Sort ascending\n");
+        printf("7. Exit\n");
 
         if (!readInteger("Choose an operation: ", &menuChoice))
         {
@@ -147,11 +148,27 @@ int main(void)
         }
         else if (menuChoice == 6)
         {
+            for (int index = 0; index < elementCount - 1; index++)
+            {
+                for (int nextIndex = index + 1; nextIndex < elementCount; nextIndex++)
+                {
+                    if (arrayValues[index] > arrayValues[nextIndex])
+                    {
+                        int temporaryValue = arrayValues[index];
+                        arrayValues[index] = arrayValues[nextIndex];
+                        arrayValues[nextIndex] = temporaryValue;
+                    }
+                }
+            }
+            printf("Array sorted in ascending order.\n");
+        }
+        else if (menuChoice == 7)
+        {
             break;
         }
         else
         {
-            printf("Please choose an operation from 1 to 6.\n");
+            printf("Please choose an operation from 1 to 7.\n");
         }
     }
 
